@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKYY PAIRING</title>
+    <style>
+        body { background-color: #0f0f0f; color: #00ff00; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { text-align: center; border: 1px solid #00ff00; padding: 2rem; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); max-width: 400px; width: 90%; }
+        input { background: transparent; border: 1px solid #00ff00; color: #00ff00; padding: 10px; margin: 10px 0; width: 80%; font-family: inherit; text-align: center; font-size: 1.2rem; }
+        button { background: #00ff00; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button:hover { background: #00cc00; }
+        #result { margin-top: 20px; font-size: 2rem; letter-spacing: 5px; font-weight: bold; }
+        .loading { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🤖 GET YOUR SESSION</h2>
+        <p>Masukin nomor (ex: 628xxx)</p>
+        <input type="number" id="phone" placeholder="628123456789">
+        <br>
+        <button onclick="getCode()">GET CODE</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function getCode() {
+            const phone = document.getElementById('phone').value;
+            const resDiv = document.getElementById('result');
+            
+            if(!phone) return alert('Nomor kosong cuy!');
+            
+            resDiv.innerHTML = '<span class="loading">WAITING...</span>';
+            
+            try {
+                const req = await fetch(`/pair?phone=${phone}`);
+                const data = await req.json();
+                
+                if(data.status) {
+                    resDiv.innerHTML = data.code;
+                    alert('Cek WA > Perangkat Tertaut > Tautkan > Masukkan Kode');
+                } else {
+                    resDiv.innerText = "ERROR";
+                }
+            } catch (e) {
+                resDiv.innerText = "FAILED";
+            }
+        }
+    </script>
+</body>
+</html>

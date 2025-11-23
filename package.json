@@ -1,0 +1,9 @@
+{
+  "name": "wa-pairing-web",
+  "type": "module",
+  "dependencies": {
+    "@whiskeysockets/baileys": "latest",
+    "express": "latest",
+    "pino": "latest"
+  }
+}
